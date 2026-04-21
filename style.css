@@ -1,0 +1,512 @@
+/* ====================================================
+   EMPEROR HOTEL — Luxury Classic Design System
+   ==================================================== */
+
+:root {
+  /* Palette */
+  --bg: #0f0a06;
+  --bg-2: #1a1108;
+  --surface: #1f160c;
+  --surface-2: #2a1d10;
+  --line: #3a2a18;
+  --gold: #c9a24a;
+  --gold-2: #e6c478;
+  --gold-soft: rgba(201,162,74,0.15);
+  --cream: #f5ecd9;
+  --text: #efe6d2;
+  --text-muted: #b8a784;
+  --shadow: 0 25px 60px rgba(0,0,0,.55);
+
+  /* Typography */
+  --font-display: 'Cinzel', 'Tajawal', serif;
+  --font-body: 'Tajawal', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(15, 10, 6, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700;
+  border-radius: 4px;
+}
+.brand-name {
+  display: block;
+  font-family: var(--font-display);
+  letter-spacing: 4px;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 700;
+}
+.brand-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+.main-nav { display: flex; gap: 28px; }
+.main-nav a {
+  font-size: 15px;
+  color: var(--text);
+  position: relative;
+  transition: color .2s;
+}
+.main-nav a:hover { color: var(--gold); }
+.main-nav a::after {
+  content: ''; position: absolute; inset-inline: 0; bottom: -6px;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transition: transform .25s;
+}
+.main-nav a:hover::after { transform: scaleX(1); }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 88vh;
+  display: grid; place-items: center;
+  background-size: cover; background-position: center;
+  position: relative;
+  text-align: center;
+}
+.hero-inner { padding: 80px 24px; max-width: 800px; }
+.eyebrow {
+  display: inline-block;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 22px;
+  letter-spacing: 2px;
+}
+.hero-sub {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: var(--text-muted);
+  margin-bottom: 36px;
+}
+.hero-scroll {
+  position: absolute; bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 28px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: none;
+  cursor: pointer;
+  transition: all .3s ease;
+  border-radius: 2px;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 50%, var(--gold) 100%);
+  background-size: 200% 100%;
+  color: #1a1108;
+  box-shadow: 0 8px 24px rgba(201,162,74,.35);
+}
+.btn-gold:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(201,162,74,.5);
+}
+.btn-gold-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+}
+.btn-gold-outline:hover {
+  background: var(--gold);
+  color: #1a1108;
+}
+
+/* ===== Features Strip ===== */
+.features {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 50px 0;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  text-align: center;
+}
+.feature-ico {
+  width: 60px; height: 60px;
+  margin: 0 auto 14px;
+  display: grid; place-items: center;
+  font-size: 28px;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--gold-soft);
+}
+.feature h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+.feature p { color: var(--text-muted); font-size: 14px; }
+
+/* ===== Section Head ===== */
+.section-head {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--cream);
+  letter-spacing: 2px;
+  margin: 12px 0 18px;
+}
+.divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px;
+}
+.divider span:not(.dot) {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.divider .dot { color: var(--gold); font-size: 14px; }
+
+/* ===== Rooms Section ===== */
+.rooms-section {
+  padding: 90px 0;
+  background:
+    radial-gradient(ellipse at top, rgba(201,162,74,.05), transparent 60%),
+    var(--bg);
+}
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 32px;
+}
+
+/* ===== Room Card ===== */
+.room-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+.room-media {
+  position: relative;
+  aspect-ratio: 16/11;
+  overflow: hidden;
+  cursor: pointer;
+}
+.room-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .8s ease;
+}
+.room-card:hover .room-media img { transform: scale(1.08); }
+
+.room-badge {
+  position: absolute; top: 14px; right: 14px;
+  background: var(--gold);
+  color: #1a1108;
+  padding: 6px 14px;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  z-index: 2;
+}
+.room-zoom {
+  position: absolute; inset: 0;
+  background: rgba(15,10,6,.0);
+  display: grid; place-items: center;
+  color: var(--gold);
+  font-size: 32px;
+  opacity: 0;
+  transition: opacity .3s, background .3s;
+}
+.room-card:hover .room-zoom {
+  opacity: 1;
+  background: rgba(15,10,6,.45);
+}
+
+.room-body {
+  padding: 24px;
+  display: flex; flex-direction: column;
+  flex: 1;
+}
+.room-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--cream);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+.room-sub {
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+.room-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+/* Icon Features Grid */
+.room-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+}
+.rf-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.rf-ico {
+  width: 28px; height: 28px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.room-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.room-price {
+  display: flex; flex-direction: column;
+}
+.room-price .amount {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.room-price .per {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+.btn-book {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .25s;
+}
+.btn-book:hover {
+  background: var(--gold);
+  color: #1a1108;
+}
+.btn-book svg { width: 16px; height: 16px; }
+
+/* ===== Footer ===== */
+.site-footer {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  padding: 70px 0 0;
+  margin-top: 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding-bottom: 50px;
+}
+.footer-title {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.site-footer p { color: var(--text-muted); margin-bottom: 8px; font-size: 14px; }
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 22px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* ===== Floating WhatsApp ===== */
+.float-wa {
+  position: fixed;
+  bottom: 24px; left: 24px;
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  box-shadow: 0 10px 30px rgba(37,211,102,.45);
+  z-index: 100;
+  transition: transform .3s;
+  animation: pulse-wa 2.4s infinite;
+}
+.float-wa:hover { transform: scale(1.1); }
+@keyframes pulse-wa {
+  0% { box-shadow: 0 10px 30px rgba(37,211,102,.45), 0 0 0 0 rgba(37,211,102,.6); }
+  70% { box-shadow: 0 10px 30px rgba(37,211,102,.45), 0 0 0 18px rgba(37,211,102,0); }
+  100% { box-shadow: 0 10px 30px rgba(37,211,102,.45), 0 0 0 0 rgba(37,211,102,0); }
+}
+
+/* ===== Modal ===== */
+.modal {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  padding: 20px;
+}
+.modal[hidden] { display: none; }
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(5,3,1,.85);
+  backdrop-filter: blur(6px);
+  animation: fadeIn .3s;
+}
+.modal-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  max-width: 720px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  animation: zoomIn .35s cubic-bezier(.2,.8,.2,1);
+}
+.modal-card img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+.modal-close {
+  position: absolute; top: 12px; left: 12px;
+  width: 38px; height: 38px;
+  background: rgba(15,10,6,.7);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font-size: 22px; cursor: pointer;
+  display: grid; place-items: center;
+  z-index: 5;
+}
+.modal-close:hover { background: var(--gold); color: #1a1108; }
+.modal-body { padding: 28px; }
+.modal-body h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.modal-body p { color: var(--text-muted); margin-bottom: 18px; }
+.modal-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  margin-bottom: 22px;
+  border: 1px solid var(--line);
+}
+.modal-cta { width: 100%; text-align: center; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .main-nav { display: none; }
+}
+@media (max-width: 480px) {
+  .rooms-grid { grid-template-columns: 1fr; }
+  .room-features { grid-template-columns: 1fr; }
+  .hero { min-height: 70vh; }
+  .float-wa { width: 54px; height: 54px; bottom: 16px; left: 16px; }
+}
